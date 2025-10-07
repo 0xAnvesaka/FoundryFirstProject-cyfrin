@@ -24,51 +24,26 @@ This dApp enables users to fund a project with ETH, while only the contract owne
 
 ---
 
-## 📂 Project Structure
-
-foundry-fund-me/
-├── src/
-│ ├── FundMe.sol # Core crowdfunding contract
-│ └── PriceConverter.sol # Library for ETH/USD conversions
-│
-├── script/
-│ ├── DeployFundMe.s.sol # Deployment script
-│ └── HelperConfig.s.sol # Helper for multiple networks
-│
-├── test/
-│ ├── FundMeTest.t.sol # Unit & integration tests
-│ └── MockV3Aggregator.sol # Mock Chainlink contract for testing
-│
-└── foundry.toml # Foundry configuration file
-
-yaml
-Copy code
-
----
-
 ## ⚙️ Setup & Deployment
 
 ### 1️⃣ Clone the Repository
 ```bash
+
 git clone https://github.com/<your-username>/foundry-fund-me.git
+
 cd foundry-fund-me
-2️⃣ Install Dependencies
-bash
-Copy code
+
 forge install
-3️⃣ Compile Contracts
-bash
-Copy code
+
 forge build
-4️⃣ Run Tests
-bash
-Copy code
+
 forge test -vv
-5️⃣ Deploy Locally
-bash
-Copy code
+
 forge script script/DeployFundMe.s.sol --fork-url http://127.0.0.1:8545 --broadcast
+
+
 🧪 Testing Highlights
+
 ✅ Minimum funding value (in USD) enforced via Chainlink oracle
 
 ✅ Fallback and receive functions tested
@@ -78,18 +53,22 @@ forge script script/DeployFundMe.s.sol --fork-url http://127.0.0.1:8545 --broadc
 ✅ Mocks used for deterministic local tests
 
 📖 Learning Outcomes
-Hands-on experience with Foundry smart contract testing
 
-Understanding price feed oracles integration
+Gained hands-on experience with Foundry smart contract testing
 
-Gained expertise in gas optimization and Solidity best practices
+Understood Chainlink price feed oracle integration
 
-Learned deployment scripting & testing frameworks
+Improved knowledge of gas optimization and Solidity best practices
+
+Learned deployment scripting & testing workflows
 
 👤 Author
-Amaan (a.k.a. Poison | 0xPoison)
+
+Amaan (a.k.a. anvesaka | 0xPoison)
 🧠 Web3 Security Researcher | Smart Contract Auditor | Blockchain Developer
-🔗 GitHub • Twitter
+
+ • Twitter
 
 🪙 Acknowledgements
+
 Special thanks to Cyfrin Updraft and Patrick Collins for their incredible educational content and open-source frameworks that empower blockchain builders.
