@@ -1,66 +1,95 @@
-## Foundry
+# 🏗️ Fund Me — Decentralized Crowdfunding Smart Contract
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A transparent and trustless crowdfunding smart contract built using **Foundry**, inspired by **Cyfrin Updraft’s Fund Me Project**.  
+This dApp enables users to fund a project with ETH, while only the contract owner can withdraw the accumulated balance — all secured by price feed oracles.
 
-Foundry consists of:
+---
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## 🚀 Features
 
-## Documentation
+- 💰 **Decentralized Funding:** Anyone can contribute ETH directly to the contract.
+- 🔒 **Secure Withdrawals:** Only the contract owner can withdraw collected funds.
+- 🧮 **Price Feed Integration:** Uses Chainlink price feeds for real-time ETH/USD conversions.
+- ⚡ **Gas Optimized:** Developed and tested with Foundry for efficient gas usage.
+- 🧠 **Fully Tested:** Includes unit and integration tests with mocks and local deployments.
 
-https://book.getfoundry.sh/
+---
 
-## Usage
+## 🧱 Tech Stack
 
-### Build
+- **Language:** Solidity (`^0.8.x`)
+- **Framework:** Foundry (Forge & Cast)
+- **Oracle:** Chainlink Price Feeds
+- **Network:** Local Anvil / Sepolia / Mainnet fork
 
-```shell
-$ forge build
-```
+---
 
-### Test
+## 📂 Project Structure
 
-```shell
-$ forge test
-```
+foundry-fund-me/
+├── src/
+│ ├── FundMe.sol # Core crowdfunding contract
+│ └── PriceConverter.sol # Library for ETH/USD conversions
+│
+├── script/
+│ ├── DeployFundMe.s.sol # Deployment script
+│ └── HelperConfig.s.sol # Helper for multiple networks
+│
+├── test/
+│ ├── FundMeTest.t.sol # Unit & integration tests
+│ └── MockV3Aggregator.sol # Mock Chainlink contract for testing
+│
+└── foundry.toml # Foundry configuration file
 
-### Format
+yaml
+Copy code
 
-```shell
-$ forge fmt
-```
+---
 
-### Gas Snapshots
+## ⚙️ Setup & Deployment
 
-```shell
-$ forge snapshot
-```
+### 1️⃣ Clone the Repository
+```bash
+git clone https://github.com/<your-username>/foundry-fund-me.git
+cd foundry-fund-me
+2️⃣ Install Dependencies
+bash
+Copy code
+forge install
+3️⃣ Compile Contracts
+bash
+Copy code
+forge build
+4️⃣ Run Tests
+bash
+Copy code
+forge test -vv
+5️⃣ Deploy Locally
+bash
+Copy code
+forge script script/DeployFundMe.s.sol --fork-url http://127.0.0.1:8545 --broadcast
+🧪 Testing Highlights
+✅ Minimum funding value (in USD) enforced via Chainlink oracle
 
-### Anvil
+✅ Fallback and receive functions tested
 
-```shell
-$ anvil
-```
+✅ Owner-only withdrawal logic validated
 
-### Deploy
+✅ Mocks used for deterministic local tests
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
+📖 Learning Outcomes
+Hands-on experience with Foundry smart contract testing
 
-### Cast
+Understanding price feed oracles integration
 
-```shell
-$ cast <subcommand>
-```
+Gained expertise in gas optimization and Solidity best practices
 
-### Help
+Learned deployment scripting & testing frameworks
 
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+👤 Author
+Amaan (a.k.a. Poison | 0xPoison)
+🧠 Web3 Security Researcher | Smart Contract Auditor | Blockchain Developer
+🔗 GitHub • Twitter
+
+🪙 Acknowledgements
+Special thanks to Cyfrin Updraft and Patrick Collins for their incredible educational content and open-source frameworks that empower blockchain builders.
