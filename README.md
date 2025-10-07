@@ -23,7 +23,6 @@ This dApp enables users to fund a project with ETH, while only the contract owne
 - **Network:** Local Anvil / Sepolia / Mainnet fork
 
 ---
-
 ## ⚙️ Setup & Deployment
 
 ### 1️⃣ Clone the Repository
@@ -33,11 +32,19 @@ git clone https://github.com/<your-username>/foundry-fund-me.git
 
 cd foundry-fund-me
 
+2️⃣ Install Dependencies
+
 forge install
+
+3️⃣ Compile Contracts
 
 forge build
 
+4️⃣ Run Tests
+
 forge test -vv
+
+5️⃣ Deploy Locally
 
 forge script script/DeployFundMe.s.sol --fork-url http://127.0.0.1:8545 --broadcast
 
@@ -46,34 +53,10 @@ forge script script/DeployFundMe.s.sol --fork-url http://127.0.0.1:8545 --broadc
 
 ## 🧪 Testing Highlights
 
-- ✅ Minimum funding value (in USD) enforced via Chainlink oracle  
-- ✅ Fallback and receive functions tested  
-- ✅ Owner-only withdrawal logic validated  
-- ✅ Mocks used for deterministic local tests  
+✅ Minimum funding value (in USD) enforced via Chainlink oracle
 
----
+✅ Fallback and receive functions tested
 
-## 📖 Learning Outcomes
+✅ Owner-only withdrawal logic validated
 
-- Gained hands-on experience with **Foundry smart contract testing**
-- Understood **Chainlink price feed oracle** integration
-- Improved knowledge of **gas optimization and Solidity best practices**
-- Learned **deployment scripting & testing workflows**
-
----
-
-## 👤 Author
-
-**Amaan (a.k.a. anvesaka | 0xPoison)**  
-🧠 *Web3 Security Researcher | Smart Contract Auditor | Blockchain Developer*  
-🔗 [Twitter](https://twitter.com/amaan_shk2)
-
----
-
-## 🪙 Acknowledgements
-
-Special thanks to **Cyfrin Updraft** and **Patrick Collins** for their incredible educational content and open-source frameworks that empower blockchain builders.
-
----
-
-> 💬 “Build. Break. Learn. Repeat.” — 0xPoison
+✅ Mocks used for deterministic local tests
