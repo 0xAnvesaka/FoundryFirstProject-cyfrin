@@ -5,6 +5,7 @@ import {Test} from "forge-std/Test.sol";
 import {FundMe} from "../../src/FundMe.sol";
 import {DeployFundMe} from "../../script/DeployFundMe.s.sol";
 import {FundFundMe, WithdrawFundMe} from "../../script/interraction.s.sol";
+
 contract interactionTest is Test {
     FundMe fundMe;
     address USER = makeAddr("user");
@@ -13,9 +14,9 @@ contract interactionTest is Test {
     uint256 constant GAS_PRICE = 1;
 
     function setUp() external {
-     DeployFundMe deployer = new DeployFundMe();
-    fundMe = deployer.run();
-    vm.deal(USER, STARTING_BALANCE);
+        DeployFundMe deployer = new DeployFundMe();
+        fundMe = deployer.run();
+        vm.deal(USER, STARTING_BALANCE);
     }
 
     function testUserCanFundInteraction() public {

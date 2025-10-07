@@ -15,7 +15,6 @@ error FundMe__NotOwner();
  * @notice This contract is for creating a sample funding contract
  * @dev This implements price feeds as our library
  */
-
 contract FundMe {
     // Type Declarations
     using PriceConverter for uint256;
@@ -61,8 +60,7 @@ contract FundMe {
 
     // aderyn-ignore-next-line(centralization-risk,unused-public-function,state-change-without-event))
 
-
-        function withdraw() public onlyOwner {
+    function withdraw() public onlyOwner {
         // aderyn-ignore-next-line(storage-array-length-not-cached,costly-loop)
         for (uint256 funderIndex = 0; funderIndex < s_funders.length; funderIndex++) {
             address funder = s_funders[funderIndex];

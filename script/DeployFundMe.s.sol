@@ -6,7 +6,6 @@ import {FundMe} from "../src/FundMe.sol";
 import {MockV3Aggregator} from "@chainlink/contracts/src/v0.8/tests/MockV3Aggregator.sol";
 import {HelperConfig} from "./HelperConfig.s.sol";
 
-
 contract DeployFundMe is Script {
     function run() external returns (FundMe) {
         HelperConfig helperConfig = new HelperConfig();
@@ -16,5 +15,5 @@ contract DeployFundMe is Script {
         FundMe fundMe = new FundMe(address(mockV3));
         vm.stopBroadcast();
         return fundMe;
-  }
+    }
 }

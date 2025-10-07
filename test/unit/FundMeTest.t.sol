@@ -4,6 +4,7 @@ pragma solidity ^0.8.18;
 import {Test} from "forge-std/Test.sol";
 import {FundMe} from "../../src/FundMe.sol";
 import {MockV3Aggregator} from "@chainlink/contracts/src/v0.8/tests/MockV3Aggregator.sol";
+
 contract FundMeTest is Test {
     FundMe fundMe;
     MockV3Aggregator mockV3;
@@ -17,7 +18,6 @@ contract FundMeTest is Test {
     address constant SEPOLIA_FEED = 0x694AA1769357215DE4FAC081bf1f309aDC325306; // Replace with actual feed if diff
     address constant MAINNET_FEED = 0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419;
 
-    
     function setUp() external {
         if (block.chainid == 11155111) {
             // Sepolia fork
@@ -41,7 +41,7 @@ contract FundMeTest is Test {
         assertEq(fundMe.getOwner(), address(this));
     }
 
-      function testPriceFeedVersionIsAccurate() public view {
+    function testPriceFeedVersionIsAccurate() public view {
         if (block.chainid == 11155111) {
             uint256 version = fundMe.getVersion();
             assertEq(version, 4);
@@ -49,8 +49,7 @@ contract FundMeTest is Test {
             uint256 version = fundMe.getVersion();
             assertEq(version, 6);
         }
-  }       
-
+    }
 
     function testFundFailsWithoutEnoughETH() public {
         vm.expectRevert(); // The next line, should revert the transaction
@@ -64,29 +63,26 @@ contract FundMeTest is Test {
         fundMe.fund{value: SEND_VALUE}();
         uint256 amountFunded = fundMe.getAddressToAmountFunded(USER);
         assertEq(amountFunded, SEND_VALUE);
-
     }
 
     function testAddsFunderToArrayOfFunders() public {
-        vm.prank (USER);
+        vm.prank(USER);
         fundMe.fund{value: SEND_VALUE}();
 
         address funder = fundMe.getFunder(0);
         assertEq(funder, USER);
-  }
+    }
+
     modifier funded() {
         vm.prank(USER);
         fundMe.fund{value: SEND_VALUE}();
         _;
     }
 
-
-
-    function testOnlyOwnerCanWithdraw () public funded {
+    function testOnlyOwnerCanWithdraw() public funded {
         vm.prank(USER);
         vm.expectRevert();
         fundMe.withdraw();
-
     }
 
     function testWithDrawWithASingleFunder() public funded {
@@ -107,17 +103,16 @@ contract FundMeTest is Test {
         uint256 endingFundMeBalance = address(fundMe).balance;
         assertEq(endingFundMeBalance, 0);
         assertEq(startingFundMeBalance + startingOwnerBalance, endingOwnerBalance);
-
     }
-    
+
     function testWithdrawFromMultipleFunders() public funded {
         uint160 numberOfFunders = 10;
         uint160 startingFundersIndex = 1;
 
-        for(uint160 i = startingFundersIndex; i < numberOfFunders; i++){
+        for (uint160 i = startingFundersIndex; i < numberOfFunders; i++) {
             hoax(address(i), SEND_VALUE);
             fundMe.fund{value: SEND_VALUE}();
-        } 
+        }
 
         uint256 startingOwnerBalance = fundMe.getOwner().balance;
         uint256 startingFundMeBalance = address(fundMe).balance;
@@ -127,21 +122,19 @@ contract FundMeTest is Test {
         fundMe.withdraw();
         vm.stopPrank();
 
-
-        //assert 
+        //assert
         assert(address(fundMe).balance == 0);
         assert(startingFundMeBalance + startingOwnerBalance == fundMe.getOwner().balance);
     }
 
-
-     function testCheaperWithdrawFromMultipleFunders() public funded {
+    function testCheaperWithdrawFromMultipleFunders() public funded {
         uint160 numberOfFunders = 10;
         uint160 startingFundersIndex = 1;
 
-        for(uint160 i = startingFundersIndex; i < numberOfFunders; i++){
+        for (uint160 i = startingFundersIndex; i < numberOfFunders; i++) {
             hoax(address(i), SEND_VALUE);
             fundMe.fund{value: SEND_VALUE}();
-        } 
+        }
 
         uint256 startingOwnerBalance = fundMe.getOwner().balance;
         uint256 startingFundMeBalance = address(fundMe).balance;
@@ -151,10 +144,8 @@ contract FundMeTest is Test {
         fundMe.cheaperWithdraw();
         vm.stopPrank();
 
-
-        //assert 
+        //assert
         assert(address(fundMe).balance == 0);
         assert(startingFundMeBalance + startingOwnerBalance == fundMe.getOwner().balance);
     }
-
 }
