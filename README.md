@@ -17,7 +17,7 @@ This dApp enables users to fund a project with ETH, while only the contract owne
 
 ## 🧱 Tech Stack
 
-- **Language:** Solidity (`^0.8.x`)
+- **Language:** Solidity (`^0.8.18`)
 - **Framework:** Foundry (Forge & Cast)
 - **Oracle:** Chainlink Price Feeds
 - **Network:** Local Anvil / Sepolia / Mainnet fork
@@ -48,10 +48,8 @@ forge test -vv
 
 forge script script/DeployFundMe.s.sol --fork-url http://127.0.0.1:8545 --broadcast
 
-
----
-
-## 🧪 Testing Highlights
+```
+### 🧪 Testing Highlights
 
 ✅ Minimum funding value (in USD) enforced via Chainlink oracle
 
@@ -60,3 +58,21 @@ forge script script/DeployFundMe.s.sol --fork-url http://127.0.0.1:8545 --broadc
 ✅ Owner-only withdrawal logic validated
 
 ✅ Mocks used for deterministic local tests
+
+### 📖 Learning Outcomes
+
+Gained hands-on experience with Foundry smart contract testing
+
+Understood Chainlink price feed oracle integration
+
+Improved knowledge of gas optimization and Solidity best practices
+
+Learned deployment scripting & testing workflows
+
+### 👤 Author
+
+Amaan (a.k.a. anvesaka | 0xPoison)
+🧠 Web3 Security Researcher | Smart Contract Auditor | Blockchain Developer
+
+
+🔗 Twitter
