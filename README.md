@@ -28,7 +28,7 @@ This dApp enables users to fund a project with ETH, while only the contract owne
 ### 1️⃣ Clone the Repository
 ```bash
 
-git clone https://github.com/<your-username>/foundry-fund-me.git
+git clone https://github.com/0xAnvesaka/FoundryFirstProject-cyfrin.git
 
 cd foundry-fund-me
 
